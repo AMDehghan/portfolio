@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="dns-prefetch" href="https://api.web3forms.com" />
+    <link rel="preload" as="image" href="/amd-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amirmohsen Dehghan | Web Designer & Developer</title>
+    <meta name="description" content="Personal portfolio of Amirmohsen Dehghan. Designing and building modern, fast, and thoughtful web experiences." />
+    <meta name="theme-color" content="#0a0a0b" />
+    <style>
+      /* صفحه‌ی آغازین: لوگو چند ثانیه نشان داده می‌شود تا کاربر بارگذاری اولیه‌ی سایت را نبیند (کنترل رفتنش: src/splash.js) */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background: #0a0a0b;
+        transition: opacity 0.6s ease, visibility 0.6s;
+        /* اگر جاوااسکریپت اجرا نشد، بعد از ۷ ثانیه خودش کنار می‌رود */
+        animation: splash-failsafe 0.4s ease 7s forwards;
+      }
+      #splash.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #splash img {
+        display: block;
+        height: clamp(150px, 26vh, 230px);
+        width: auto;
+        opacity: 0.94;
+        animation: splash-in 0.9s ease both;
+      }
+      .splash__bar {
+        width: 72px;
+        height: 2px;
+        background: #f2f6fc;
+        opacity: 0.55;
+        transform-origin: 50% 50%;
+        animation: splash-bar 2.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+      html[data-theme="light"] #splash {
+        background: #d9dadc;
+      }
+      html[data-theme="light"] #splash img {
+        filter: invert(1);
+      }
+      html[data-theme="light"] .splash__bar {
+        background: #0a1220;
+      }
+      @keyframes splash-in {
+        from { opacity: 0; transform: translateY(10px) scale(0.97); }
+        to { opacity: 0.94; transform: none; }
+      }
+      @keyframes splash-bar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes splash-failsafe {
+        to { opacity: 0; visibility: hidden; pointer-events: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash, #splash img, .splash__bar { animation: none; transition: none; }
+        #splash.is-hidden { opacity: 0; }
+        #splash { animation: splash-failsafe 0.01s ease 7s forwards; }
+      }
+    </style>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Amirmohsen Dehghan" />
+    <meta property="og:title" content="Amirmohsen Dehghan | Web Designer & Developer" />
+    <meta property="og:description" content="Personal portfolio of Amirmohsen Dehghan. Designing and building modern, fast, and thoughtful web experiences." />
+    <meta name="twitter:card" content="summary" />
+    <!-- زبان (از آدرس: /fa/ فارسی، بقیه انگلیسی) و حالت (تیره/روشن) ذخیره‌شده را پیش از اولین نمایش می‌گذارد تا هنگام بارگذاری چشمک نزند.
+         اگر متن این اسکریپت را عوض کردید، هش آن را در public/_headers (script-src) هم به‌روز کنید: PROJECT_OVERVIEW.fa.md -->
+    <script>(function(){try{var root=document.documentElement,pathname=location.pathname;var lang=/\/fa(\/|$)/.test(pathname)?'fa':'en';root.setAttribute('lang',lang);root.setAttribute('dir',lang==='fa'?'rtl':'ltr');var storedTheme=window.localStorage.getItem('haft-theme');if(storedTheme==='light'||storedTheme==='dark'){root.setAttribute('data-theme',storedTheme);if(storedTheme==='light'){var themeColorMeta=document.querySelector('meta[name="theme-color"]');if(themeColorMeta)themeColorMeta.setAttribute('content','#d9dadc');}}}catch(error){}})();</script>
+  </head>
+  <body>
+    <noscript>
+      <style>#splash { display: none; }</style>
+      <div style="padding: 24px">
+        <h1>Amirmohsen Dehghan</h1>
+        <p>Web Designer &amp; Developer. Personal portfolio.</p>
+        <p>Please enable JavaScript to view this website.</p>
+      </div>
+    </noscript>
+    <div id="splash" aria-hidden="true">
+      <img src="/amd-logo.png" alt="" width="1320" height="506" />
+      <span class="splash__bar"></span>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
